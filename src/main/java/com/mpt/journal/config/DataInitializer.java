@@ -42,6 +42,14 @@ public class DataInitializer implements CommandLineRunner {
             u.setRoles(Set.of(admin));
             userRepository.save(u);
         }
+
+        if (!userRepository.existsByUsername("admen")) {
+            UserJpa u = new UserJpa();
+            u.setUsername("admen");
+            u.setPasswordHash(passwordEncoder.encode("88888888"));
+            u.setRoles(Set.of(admin));
+            userRepository.save(u);
+        }
     }
 }
 
